@@ -60,3 +60,18 @@ export const deleteChannel = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+// New controller: get channel by user ID
+export const getChannelByUser = async (req, res) => {
+  try {
+    const channel = await Channel.findOne({ owner: req.params.userId });
+    if (!channel) return res.status(404).json({ error: "Channel not found" });
+
+    // Optional: populate videos
+    const videos = await Video.find({ channelId: channel._id });
+    res.json({ ...channel._doc, videos });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+};
