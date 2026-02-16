@@ -1,37 +1,60 @@
-import { useContext, useState } from "react";
-import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-const Header = ({ onSearch }) => {
-  const { user, logoutUser } = useContext(AuthContext);
-  const [query, setQuery] = useState("");
+const Header = ({ onSearch, toggleSidebar }) => {
+  const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 
-  const handleSearch = (e) => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const handleSearchSubmit = (e) => {
     e.preventDefault();
-    onSearch(query);
+    onSearch(searchQuery);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    navigate("/login");
   };
 
   return (
     <header className="header">
-      <h1 onClick={() => navigate("/")}>YouTube Clone</h1>
-      <form onSubmit={handleSearch}>
+      {/* Left Section */}
+      <div className="header-left">
+        <button className="hamburger" onClick={toggleSidebar}>
+          ☰
+        </button>
+
+        <Link to="/" className="logo">
+          MyTube
+        </Link>
+      </div>
+
+      {/* Middle Section - Search */}
+      <form className="search-bar" onSubmit={handleSearchSubmit}>
         <input
           type="text"
           placeholder="Search videos..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
         />
-        <button type="submit">Search</button>
+        <button type="submit">🔍</button>
       </form>
-      {user ? (
-        <>
-          <span>Hi, {user.username}</span>
-          <button onClick={logoutUser}>Logout</button>
-        </>
-      ) : (
-        <button onClick={() => navigate("/login")}>Sign In</button>
-      )}
+
+      {/* Right Section */}
+      <div className="header-right">
+        {user ? (
+          <>
+            <span className="username">Hi, {user.username}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </>
+        ) : (
+          <Link to="/login">
+            <button>Sign In</button>
+          </Link>
+        )}
+      </div>
     </header>
   );
 };

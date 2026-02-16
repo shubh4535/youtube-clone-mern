@@ -29,3 +29,90 @@
   height: auto;
   cursor: pointer;
 }
+
+/* Container Flex */
+.home-page, .channel-page, .video-player-page {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+/* Main content */
+main {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar:not(.open) {
+  transform: translateX(-100%);
+}
+
+/* Video Grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+/* Video Card */
+.video-card img {
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .home-page, .channel-page, .video-player-page {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-video input,
+  .add-video select,
+  .add-video button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .comment-section input,
+  .comment-section button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
