@@ -21,7 +21,7 @@ const Home = () => {
 
   const [activeFilter, setActiveFilter] = useState("All");
 
-  // Fetch all videos from backend
+  // Fetch videos from backend
   const fetchVideos = async () => {
     try {
       const res = await axios.get("http://localhost:5000/api/videos");
@@ -36,7 +36,7 @@ const Home = () => {
     fetchVideos();
   }, []);
 
-  // Filter videos by category
+  // Handle filter button click
   const handleFilter = (category) => {
     setActiveFilter(category);
     if (category === "All") {
@@ -46,18 +46,21 @@ const Home = () => {
     }
   };
 
-  // Search videos by title
+  // Handle search from header
   const handleSearch = (query) => {
-    const filtered = videos.filter((v) =>
+    const searched = videos.filter((v) =>
       v.title.toLowerCase().includes(query.toLowerCase())
     );
-    setFilteredVideos(filtered);
+    // Apply active category filter on search results
+    const final = activeFilter === "All" ? searched : searched.filter((v) => v.category === activeFilter);
+    setFilteredVideos(final);
   };
 
   return (
     <div className="home-page">
       <Header onSearch={handleSearch} />
       <Sidebar isOpen={sidebarOpen} />
+
       <main>
         <div className="filters">
           {filters.map((f) => (
