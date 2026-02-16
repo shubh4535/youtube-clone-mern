@@ -58,6 +58,10 @@ const Login = () => {
         />
         <button type="submit">Login</button>
       </form>
+        <p style={{ marginTop: "10px" }}>
+            Don't have an account?{" "}
+            <Link to="/register">Register</Link>
+        </p>
     </div>
   );
 };
