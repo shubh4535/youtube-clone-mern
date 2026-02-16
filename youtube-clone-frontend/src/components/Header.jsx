@@ -15,7 +15,7 @@ const Header = ({ onSearch, toggleSidebar }) => {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    navigate("/");
+    navigate("/login");
   };
 
   return (
@@ -30,11 +30,11 @@ const Header = ({ onSearch, toggleSidebar }) => {
         </Link>
       </div>
 
-      {/* Middle */}
+      {/* Middle - Search */}
       <form className="search-bar" onSubmit={handleSearchSubmit}>
         <input
           type="text"
-          placeholder="Search"
+          placeholder="Search videos..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -49,9 +49,15 @@ const Header = ({ onSearch, toggleSidebar }) => {
             <button onClick={handleLogout}>Logout</button>
           </>
         ) : (
-          <Link to="/login">
-            <button className="signin-btn">Sign In</button>
-          </Link>
+          <>
+            <Link to="/login">
+              <button className="login-btn">Login</button>
+            </Link>
+
+            <Link to="/register">
+              <button className="register-btn">Register</button>
+            </Link>
+          </>
         )}
       </div>
     </header>
